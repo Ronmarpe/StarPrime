@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Prime · Tu estilo, tu nivel</title>
+<meta name="claude:search" content="Página web de una tienda de ropa urbana y sport elegante con zapatillas y accesorios. El visitante ve categorías y productos destacados y consulta tallas y precios por WhatsApp. Diseño azul marino con letras clásicas y detalles dorados, estilo landing page de tienda de moda.">
+<meta name="description" content="Star Prime: moda urbana y sport elegante para hombres y mujeres. Zapatillas, ropa y accesorios. Consulta tallas y precios por WhatsApp.">
+<meta property="og:title" content="Star Prime · Tu estilo, tu nivel">
+<meta property="og:description" content="Zapatillas, ropa urbana, sport elegante y accesorios. Escríbenos por WhatsApp.">
+<meta property="og:image" content="img/fachada.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:grid;align-items:center;color:#fff;overflow:hidden;background:var(--navy)}
+  .hero-bg{position:absolute;inset:0;background:url(img/fachada.jpg) center 62%/cover no-repeat;transform:scale(1.05)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,16,32,.96) 0%,rgba(9,16,32,.82) 42%,rgba(9,16,32,.35) 100%)}
+  .hero-inner{position:relative;z-index:2;padding:130px 0 90px;max-width:640px}
+  .hero .eyebrow{color:var(--gold)}
+  .hero h1{font-family:Cinzel,serif;font-weight:600;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.05;letter-spacing:.08em;margin:18px 0 10px}
+  .hero .star-rule{max-width:420px;color:var(--gold);margin:8px 0 22px}
+  .hero .tag{font-family:Cinzel,serif;letter-spacing:.3em;font-size:clamp(.85rem,1.6vw,1.05rem)}
+  .hero p.lead{font-size:1.1rem;opacity:.88;margin:26px 0 34px;max-width:520px}
+  .ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:.86rem;color:rgba(255,255,255,.8)}
+  .chips span{display:flex;align-items:center;gap:8px}
+  .chips span::before{content:"✦";color:var(--gold);font-size:.75rem}
+  .led{position:absolute;z-index:1;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 18px 3px rgba(233,196,106,.55)}
+
+  .strip{background:var(--navy);color:var(--gold-soft);overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06)}
+  .strip-track{display:flex;gap:48px;white-space:nowrap;padding:18px 0;animation:slide 32s linear infinite;width:max-content}
+  .strip-track span{font-family:Cinzel,serif;letter-spacing:.25em;font-size:.85rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* CATEGORÍAS */
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .cat{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4.2;color:#fff;isolation:isolate;box-shadow:0 20px 40px -20px rgba(13,26,51,.45)}
+  .cat .ph{position:absolute;inset:0;background-repeat:no-repeat;transition:transform .6s ease;z-index:-2}
+  .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,16,32,0) 35%,rgba(9,16,32,.92) 100%);z-index:-1}
+  .cat:hover .ph{transform:scale(1.07)}
+  .cat-body{position:absolute;left:22px;right:22px;bottom:22px}
+  .cat h3{font-family:Cinzel,serif;letter-spacing:.12em;font-size:1.2rem;margin-bottom:6px}
+  .cat p{font-size:.9rem;opacity:.85}
+  .cat .num{position:absolute;top:18px;left:22px;font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.2em;color:var(--gold)}
+  .ph-urb{background-image:url(img/fachada.jpg);background-position:16% 72%;background-size:250%}
+  .ph-sport{background-image:url(img/interior.jpg);background-position:47% 60%;background-size:420%}
+  .ph-shoes{background-image:url(img/interior.jpg);background-position:88% 58%;background-size:260%}
+  .ph-acc{background:radial-gradient(circle at 30% 20%,#25407a,var(--navy) 70%)}
+  .acc-icons{position:absolute;inset:0;display:grid;place-content:center;gap:22px;grid-template-columns:repeat(2,64px);z-index:-1;padding-bottom:70px}
+  .acc-icons svg{width:64px;height:64px;color:var(--gold);opacity:.9}
+
+  /* VITRINA */
+  .vitrina{background:#fff}
+  .prods{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .prod{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .prod:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(13,26,51,.4)}
+  .prod figure{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden}
+  .prod img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .prod:hover img{transform:scale(1.05)}
+  .prod .badge{position:absolute;top:12px;left:12px;background:var(--navy);color:var(--gold-soft);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+  .prod-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .prod small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);font-weight:700}
+  .prod h3{font-size:1rem;color:var(--navy);line-height:1.3}
+  .prod .ask{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:.86rem;color:#128c4a}
+  .prod .ask svg{width:18px;height:18px}
+  .vitrina-foot{text-align:center;margin-top:44px}
+  .vitrina-foot p{color:var(--gray);margin-bottom:18px}
+
+  /* PARA TI */
+  .aud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .aud-card{border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:32px 26px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0));transition:border-color .3s,transform .3s}
+  .aud-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .aud-card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(233,196,106,.12);color:var(--gold);margin-bottom:18px}
+  .aud-card .ico svg{width:24px;height:24px}
+  .aud-card h3{font-size:1.1rem;margin-bottom:8px}
+  .aud-card p{font-size:.93rem;color:rgba(255,255,255,.7)}
+
+  /* PASOS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:Cinzel,serif;font-size:2.4rem;color:var(--gold);line-height:1;display:block;margin-bottom:16px}
+  .step h3{color:var(--navy);margin-bottom:8px}
+  .step p{color:var(--gray);font-size:.95rem}
+  .steps-cta{text-align:center;margin-top:40px}
+
+  /* TIENDA */
+  .store{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
+  .store-photos{position:relative;height:620px}
+  .store-photos img{position:absolute;border-radius:var(--radius);object-fit:cover;box-shadow:0 30px 60px -25px rgba(13,26,51,.55)}
+  .store-photos .a{width:72%;height:88%;top:0;left:0;object-position:center 40%}
+  .store-photos .b{width:52%;height:58%;right:0;bottom:0;object-position:center 55%;border:6px solid var(--paper)}
+  .store-text h2{font-family:Cinzel,serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:.06em;color:var(--navy);line-height:1.15;margin:12px 0 20px}
+  .store-text p{color:var(--gray);margin-bottom:18px;font-size:1.04rem}
+  .feats{list-style:none;display:grid;gap:16px;margin:28px 0 34px}
+  .feats li{display:flex;gap:16px;align-items:flex-start}
+  .feats li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:.8rem}
+  .feats b{display:block;color:var(--navy)}
+  .feats span{color:var(--gray);font-size:.94rem}
+
+  /* INSTAGRAM */
+  .ig{background:linear-gradient(120deg,var(--navy) 0%,#1c2f5c 100%);color:#fff;padding:80px 0}
+  .ig-box{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+  .ig-avatar{width:110px;height:110px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+  .ig-avatar div{width:100%;height:100%;border-radius:50%;background:var(--navy);border:3px solid var(--navy);display:grid;place-items:center;font-family:Cinzel,serif;font-weight:700;color:var(--gold);font-size:1.6rem;letter-spacing:.05em}
+  .ig h2{font-family:Cinzel,serif;font-weight:600;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.05em;margin:8px 0 8px}
+  .ig p{color:rgba(255,255,255,.75)}
+  .btn-ig{background:#fff;color:var(--navy)}
+
+  /* FAQ */
+  .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 24px;transition:border-color .2s}
+  .faq details[open]{border-color:var(--gold)}
+  .faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.5rem;color:var(--gold);font-weight:400;transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--gray);padding:0 0 20px}
+
+  /* CONTACTO */
+  .contact{background:var(--stone)}
+  .cta-box{position:relative;border-radius:28px;overflow:hidden;background:var(--navy);color:#fff;display:grid;grid-template-columns:1.2fr 1fr}
+  .cta-text{padding:64px 56px}
+  .cta-text .eyebrow{color:var(--gold)}
+  .cta-text h2{font-family:Cinzel,serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:.06em;line-height:1.15;margin:12px 0 18px}
+  .cta-text>p{color:rgba(255,255,255,.75);margin-bottom:28px;max-width:460px}
+  .info{display:grid;gap:16px;margin:0 0 32px}
+  .info>div{display:flex;gap:14px;align-items:center;font-size:.98rem}
+  .info svg{width:20px;height:20px;color:var(--gold);flex:none}
+  .info small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .cta-img{background:url(img/interior.jpg) center 35%/cover;min-height:420px;position:relative}
+  .cta-img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy),rgba(13,26,51,0) 40%)}
+
+  .final{text-align:center;padding:90px 0}
+  .final h2{font-family:Cinzel,serif;font-weight:600;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:.06em;color:#fff;margin:12px 0 14px}
+  .final p{color:rgba(255,255,255,.75);margin-bottom:30px}
+
+  @media (max-width:980px){
+    .cats,.aud-grid,.prods{grid-template-columns:repeat(2,1fr)}
+    .store{grid-template-columns:1fr;gap:50px}
+    .store-photos{height:520px}
+    .cta-box{grid-template-columns:1fr}
+    .cta-img{min-height:280px;order:-1}
+    .cta-img::before{background:linear-gradient(0deg,var(--navy),rgba(13,26,51,0) 50%)}
+    .steps{grid-template-columns:1fr}
+    .ig-box{grid-template-columns:auto 1fr}
+    .ig-box .btn{grid-column:1/-1;justify-self:start}
+  }
+  @media (max-width:760px){
+    .hero-inner{padding-top:120px}
+    .hero::after{background:linear-gradient(180deg,rgba(9,16,32,.75),rgba(9,16,32,.92))}
+    .cats,.prods{gap:12px}
+    .cat-body{left:16px;right:16px;bottom:16px}
+    .cat h3{font-size:1rem}
+    .cat p{font-size:.8rem}
+    .acc-icons{grid-template-columns:repeat(2,38px);gap:14px;padding-bottom:110px}
+    .acc-icons svg{width:38px;height:38px}
+    .prod-body{padding:14px}
+    .prod h3{font-size:.9rem}
+    .prod .ask{font-size:.78rem}
+    .aud-grid{grid-template-columns:1fr}
+    .store-photos{height:430px}
+    .cta-text{padding:42px 26px}
+    .ig-box{grid-template-columns:1fr;text-align:center;justify-items:center;gap:22px}
+    .ig-box .btn{justify-self:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- Íconos reutilizables -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.5c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4C3.2 15.5 2.6 13.8 2.6 12 2.6 6.8 6.8 2.6 12 2.6S21.4 6.8 21.4 12 17.2 21.5 12 21.5zM12 .9C5.9.9.9 5.9.9 12c0 2 .5 3.9 1.5 5.5L.8 23.2l5.8-1.5c1.6.9 3.4 1.3 5.3 1.3 6.1 0 11.1-5 11.1-11.1S18.1.9 12 .9z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</svg>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Star Prime inicio"><b>STAR PRIME</b><small>✦ TU ESTILO, TU NIVEL ✦</small></a>
+    <nav class="menu" id="menu">
+      <a href="#coleccion">Colección</a>
+      <a href="#vitrina">Lo más buscado</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#tienda">La tienda</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://www.instagram.com/star_prime_pe/" target="_blank" rel="noopener" aria-label="Instagram de Star Prime"><svg><use href="#i-ig"/></svg></a>
+      <a class="btn btn-gold" data-wa="Hola Star Prime, quiero información" href="#">Escríbenos</a>
+      <button class="burger" id="burger" aria-label="Abrir menú"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow">Moda urbana · Sport elegante</span>
+      <h1>STAR<br>PRIME</h1>
+      <div class="star-rule"><span>✦</span></div>
+      <div class="tag">TU ESTILO, TU NIVEL</div>
+      <p class="lead">Zapatillas, ropa urbana, sport elegante y accesorios para hombres y mujeres. Escríbenos, te enviamos fotos, tallas y precios al instante.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" data-wa="Hola Star Prime, quiero ver el catálogo" href="#"><svg><use href="#i-wa"/></svg>Pedir catálogo por WhatsApp</a>
+        <a class="btn btn-ghost" href="#vitrina">Ver lo más buscado</a>
+      </div>
+      <div class="chips"><span>Atención personalizada</span><span>Te separamos tu talla</span><span>Nueva mercadería constante</span></div>
+    </div>
+  </div>
+  <div class="led"></div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>✦ ROPA URBANA</span><span>✦ SPORT ELEGANTE</span><span>✦ ZAPATILLAS</span><span>✦ CHIMPUNES</span><span>✦ CAMISETAS DE FÚTBOL</span><span>✦ LENTES</span><span>✦ RELOJES</span><span>✦ GORRAS</span>
+    <span>✦ ROPA URBANA</span><span>✦ SPORT ELEGANTE</span><span>✦ ZAPATILLAS</span><span>✦ CHIMPUNES</span><span>✦ CAMISETAS DE FÚTBOL</span><span>✦ LENTES</span><span>✦ RELOJES</span><span>✦ GORRAS</span>
+  </div>
+</div>
+
+<section id="coleccion">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Nuestra colección</span>
+      <h2>Todo para tu look, en un solo lugar</h2>
+      <p>Desde la casaca para la noche hasta las zapatillas del día a día. Combinamos lo urbano con lo elegante para que siempre estés a otro nivel.</p>
+    </div>
+    <div class="cats">
+      <a class="cat reveal" data-wa="Hola Star Prime, quiero ver ropa urbana" href="#">
+        <div class="ph ph-urb"></div><span class="num">01</span>
+        <div class="cat-body"><h3>Urbano</h3><p>Polos oversize, casacas, jeans y outfits con flow.</p></div>
+      </a>
+      <a class="cat reveal" data-wa="Hola Star Prime, quiero ver la línea sport elegante" href="#">
+        <div class="ph ph-sport"></div><span class="num">02</span>
+        <div class="cat-body"><h3>Sport elegante</h3><p>Camisas, pantalones y prendas para verte impecable.</p></div>
+      </a>
+      <a class="cat reveal" data-wa="Hola Star Prime, quiero ver zapatillas" href="#">
+        <div class="ph ph-shoes"></div><span class="num">03</span>
+        <div class="cat-body"><h3>Zapatillas</h3><p>Urbanas, deportivas y chimpunes para cada ocasión.</p></div>
+      </a>
+      <a class="cat reveal" data-wa="Hola Star Prime, quiero ver accesorios (lentes, relojes, gorras)" href="#">
+        <div class="ph ph-acc"></div>
+        <div class="acc-icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="14" r="3.5"/><circle cx="18" cy="14" r="3.5"/><path d="M9.5 14h5M2.5 13l1.5-5M21.5 13 20 8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5V12l1.6 1.2M9 6.8 9.6 2h4.8l.6 4.8M9 17.2l.6 4.8h4.8l.6-4.8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 15c0-5 4-9 9-9s9 4 9 9H3zM3 15h18c0 1.2-4 2-7 2H3"/><path d="M12 6V4.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4l-5.6 4.1 2.1-6.7-5.5-4h6.8z"/></svg>
+        </div>
+        <span class="num">04</span>
+        <div class="cat-body"><h3>Accesorios</h3><p>Lentes, relojes y gorras que completan tu estilo.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="vitrina" id="vitrina">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Lo más buscado</span>
+      <h2>Elige lo que te gusta y pregunta por tu talla</h2>
+      <p>Toca cualquier producto y te respondemos por WhatsApp con fotos, tallas disponibles y precio.</p>
+    </div>
+    <!-- EDITAR: reemplazar por fotos y nombres reales de productos -->
+    <div class="prods">
+      <a class="prod reveal" data-wa="Hola Star Prime, me interesa la Zapatilla blanca con rosado. ¿Qué tallas y precio tienen?" href="#"><figure><img src="img/productos/p-zap-rosa.jpg" alt="Zapatilla blanca con franjas rosadas" loading="lazy"><span class="badge">Nuevo</span></figure><div class="prod-body"><small>Zapatillas</small><h3>Zapatilla blanca con rosado</h3><span class="ask"><svg><use href="#i-wa"/></svg>Consultar talla y precio</span></div></a>
+      <a class="prod reveal" data-wa="Hola Star Prime, me interesa la Casaca puffer negra. ¿Qué tallas y precio tienen?" href="#"><figure><img src="img/productos/p-casaca.jpg" alt="Casaca puffer negra" loading="lazy"><span class="badge">Top</span></figure><div class="prod-body"><small>Urbano</small><h3>Casaca puffer negra</h3><span class="ask"><svg><use href="#i-wa"/></svg>Consultar talla y precio</span></div></a>
+      <a class="prod reveal" data-wa="Hola Star Prime, me interesa el Chimpún flúor. ¿Qué tallas y precio tienen?" href="#"><figure><img src="img/productos/p-zap-fluor.jpg" alt="Chimpún amarillo flúor" loading="lazy"></figure><div class="prod-body"><small>Fútbol</small><h3>Chimpún flúor</h3><span class="ask"><svg><use href="#i-wa"/></svg>Consultar talla y precio</span></div></a>
+      <a class="prod reveal" data-wa="Hola Star Prime, me interesa el Pantalón beige. ¿Qué tallas y precio tienen?" href="#"><figure><img src="img/productos/p-pantalon.jpg" alt="Pantalón beige de vestir" loading="lazy"></figure><div class="prod-body"><small>Sport elegante</small><h3>Pantalón beige</h3><span class="ask"><svg><use href="#i-wa"/></svg>Consultar talla y precio</span></div></a>
+      <a class="prod reveal" data-wa="Hola Star Prime, me interesa la Zapatilla blanca con negro. ¿Qué tallas y precio tienen?" href="#"><figure><img src="img/productos/p-zap-franjas.jpg" alt="Zapatilla blanca con franjas negras" loading="lazy"></figure><div class="prod-body"><small>Zapatillas</small><h3>Zapatilla blanca con negro</h3><span class="ask"><svg><use href="#i-wa"/></svg>Consultar talla y precio</span></div></a>
+      <a class="prod reveal" data-wa="Hola Star Prime, me interesa el Jean desgastado. ¿Qué tallas y precio tienen?" href="#"><figure><img src="img/productos/p-jean.jpg" alt="Jean claro desgastado" loading="lazy"></figure><div class="prod-body"><small>Urbano</small><h3>Jean desgastado</h3><span class="ask"><svg><use href="#i-wa"/></svg>Consultar talla y precio</span></div></a>
+      <a class="prod reveal" data-wa="Hola Star Prime, me interesan las Camisas de vestir. ¿Qué tallas y precio tienen?" href="#"><figure><img src="img/productos/p-camisas.jpg" alt="Camisas de vestir marrón y blanca" loading="lazy"></figure><div class="prod-body"><small>Sport elegante</small><h3>Camisas de vestir</h3><span class="ask"><svg><use href="#i-wa"/></svg>Consultar talla y precio</span></div></a>
+      <a class="prod reveal" data-wa="Hola Star Prime, me interesan las Camisetas de fútbol. ¿Qué tallas y precio tienen?" href="#"><figure><img src="img/productos/p-camiseta.jpg" alt="Camisetas de fútbol" loading="lazy"><span class="badge">Fútbol</span></figure><div class="prod-body"><small>Camisetas</small><h3>Camisetas de fútbol</h3><span class="ask"><svg><use href="#i-wa"/></svg>Consultar talla y precio</span></div></a>
+    </div>
+    <div class="vitrina-foot reveal">
+      <p>¿Buscas algo que no ves aquí? Tenemos mucho más en tienda.</p>
+      <a class="btn btn-wa" data-wa="Hola Star Prime, ¿me pueden enviar el catálogo completo?" href="#"><svg><use href="#i-wa"/></svg>Pedir catálogo completo</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="para-ti">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Hecho para ti</span>
+      <h2>Un estilo para cada generación</h2>
+      <p>Vestimos a jóvenes y adultos, hombres y mujeres, que buscan calidad y personalidad en cada prenda.</p>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><h3>Hombres</h3><p>Looks urbanos y sport elegantes: del streetwear al outfit de salida.</p></div>
+      <div class="aud-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7.5" r="4"/><path d="M5 21l2-6.5c.6-1.6 2.6-2.5 5-2.5s4.4.9 5 2.5L19 21"/></svg></div><h3>Mujeres</h3><p>Prendas con estilo y comodidad para destacar en cualquier lugar.</p></div>
+      <div class="aud-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Jóvenes</h3><p>Tendencias del momento, zapatillas y camisetas que marcan la diferencia.</p></div>
+      <div class="aud-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg></div><h3>Adultos</h3><p>Elegancia casual y prendas versátiles para el trabajo y el fin de semana.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-comprar">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Así de fácil</span>
+      <h2>Compra en 3 pasos</h2>
+      <p>Sin registros ni complicaciones. Te atiende una persona real.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Escríbenos</h3><p>Mándanos un WhatsApp con lo que buscas o una foto del producto que te gustó.</p></div>
+      <div class="step reveal"><h3>Te enviamos opciones</h3><p>Recibes fotos, tallas disponibles y precios. Te separamos lo que elijas.</p></div>
+      <div class="step reveal"><h3>Recoge o recibe</h3><p>Pasa por la tienda a probártelo o coordina la entrega con nosotros.</p></div>
+    </div>
+    <div class="steps-cta reveal"><a class="btn btn-navy" data-wa="Hola Star Prime, quiero hacer un pedido" href="#"><svg><use href="#i-wa"/></svg>Empezar mi pedido</a></div>
+  </div>
+</section>
+
+<section id="tienda" style="padding-top:0">
+  <div class="wrap store">
+    <div class="store-photos reveal">
+      <img class="a" src="img/interior.jpg" alt="Interior de la tienda Star Prime con estantes de zapatillas y ropa" loading="lazy">
+      <img class="b" src="img/fachada.jpg" alt="Fachada iluminada de Star Prime de noche" loading="lazy">
+    </div>
+    <div class="store-text reveal">
+      <span class="eyebrow">Visítanos</span>
+      <h2>Una tienda pensada para que vivas tu estilo</h2>
+      <p>En Star Prime te recibimos en un espacio moderno e iluminado, donde puedes ver, probar y elegir con calma. Te asesoramos para que armes el outfit perfecto.</p>
+      <ul class="feats">
+        <li><i>✦</i><div><b>Atención personalizada</b><span>Te ayudamos a encontrar tu talla y tu estilo.</span></div></li>
+        <li><i>✦</i><div><b>Variedad en un solo lugar</b><span>Ropa, zapatillas, camisetas y accesorios.</span></div></li>
+        <li><i>✦</i><div><b>Pedidos por WhatsApp</b><span>Consulta stock, tallas y precios sin salir de casa.</span></div></li>
+      </ul>
+      <a class="btn btn-navy" href="#contacto">Cómo encontrarnos</a>
+    </div>
+  </div>
+</section>
+
+<div class="ig">
+  <div class="wrap ig-box reveal">
+    <div class="ig-avatar"><div>SP</div></div>
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">Síguenos</span>
+      <h2>@star_prime_pe</h2>
+      <p>Mira la mercadería nueva, outfits y promociones antes que nadie.</p>
+    </div>
+    <a class="btn btn-ig" href="https://www.instagram.com/star_prime_pe/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Seguir en Instagram</a>
+  </div>
+</div>
+
+<section id="preguntas">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>¿Tienes dudas?</h2>
+    </div>
+    <!-- EDITAR: confirmar respuestas con el cliente -->
+    <div class="faq reveal">
+      <details><summary>¿Cómo sé si tienen mi talla?</summary><p>Escríbenos por WhatsApp con el producto que te interesa y te confirmamos al momento las tallas disponibles.</p></details>
+      <details><summary>¿Puedo separar un producto?</summary><p>Sí. Te lo separamos para que pases a probártelo o para coordinar la entrega.</p></details>
+      <details><summary>¿Hacen envíos?</summary><p>Coordinamos la entrega contigo por WhatsApp según tu ubicación.</p></details>
+      <details><summary>¿Qué medios de pago aceptan?</summary><p>Consulta por WhatsApp los medios de pago disponibles (efectivo, transferencias y billeteras digitales).</p></details>
+      <details><summary>¿Tienen ropa para hombre y para mujer?</summary><p>Sí, tenemos prendas, zapatillas y accesorios para hombres y mujeres, jóvenes y adultos.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="cta-text">
+        <span class="eyebrow">Contacto</span>
+        <h2>Tu próximo look te está esperando</h2>
+        <p>Escríbenos y te enviamos fotos, tallas y precios de lo que buscas. Respondemos rápido.</p>
+        <div class="info">
+          <!-- EDITAR: dirección y horario reales -->
+          <div><svg><use href="#i-pin"/></svg><div><small>Dirección</small>Dirección de la tienda (por confirmar)</div></div>
+          <div><svg><use href="#i-clock"/></svg><div><small>Horario</small>Lunes a sábado · horario por confirmar</div></div>
+          <div><svg><use href="#i-phone"/></svg><div><small>Celular / WhatsApp</small>916 467 638 · Einer Vasquez Arteaga</div></div>
+          <div><svg><use href="#i-ig"/></svg><div><small>Instagram</small><a href="https://www.instagram.com/star_prime_pe/" target="_blank" rel="noopener">@star_prime_pe</a></div></div>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-wa" data-wa="Hola Star Prime, quiero información" href="#"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+51916467638">Llamar</a>
+        </div>
+      </div>
+      <div class="cta-img" role="img" aria-label="Interior de la tienda Star Prime"></div>
+    </div>
+  </div>
+</section>
+
+<div class="dark final">
+  <div class="wrap reveal">
+    <span class="eyebrow">Tu estilo, tu nivel</span>
+    <h2>Llegó mercadería nueva</h2>
+    <p>Pregunta por tu talla antes de que se agote.</p>
+    <a class="btn btn-gold" data-wa="Hola Star Prime, ¿qué llegó nuevo?" href="#"><svg><use href="#i-wa"/></svg>Ver novedades por WhatsApp</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#" class="logo"><b>STAR PRIME</b><small>✦ TU ESTILO, TU NIVEL ✦</small></a>
+      <div class="foot-links">
+        <a href="#coleccion">Colección</a><a href="#vitrina">Lo más buscado</a><a href="#contacto">Contacto</a>
+        <a href="https://www.instagram.com/star_prime_pe/" target="_blank" rel="noopener">Instagram</a>
+        <a data-wa="Hola Star Prime" href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="copy">© <span id="y"></span> Star Prime · Moda urbana y sport elegante</div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hola Star Prime" href="#" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+  // Número de WhatsApp (con código de país)
+  const WA = '51916467638';
+  document.querySelectorAll('[data-wa]').forEach(a=>{
+    a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(a.dataset.wa);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  const header=document.getElementById('top');
+  const onScroll=()=>header.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const menu=document.getElementById('menu');
+  document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+  document.getElementById('y').textContent=new Date().getFullYear();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+</script>
+</body>
+</html>
